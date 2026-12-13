@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source": "CNES — Ministério da Saúde (dados abertos)",
+  "attribution": "Conferência de endereços: CEPs (AwesomeAPI) e © colaboradores do OpenStreetMap",
+  "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos",
+  "data_date": "2026-11-17",
+  "built_at": "2026-11-19",
+  "file": "hospitals.tsv.gz",
+  "sha256": "75e2f7b1f4845bbadcff709b9cd146a2c7dbce1a110dbbdd148c06bf0aa767f8",
+  "bytes": 461176,
+  "count": 9213,
+  "hospitals": 7128,
+  "urgent": 2085,
+  "with_phone": 6775,
+  "approximate_location": 391,
+  "far_from_cep": 386,
+  "generic_point": 5,
+  "osm_kept_cnes": 212,
+  "osm_moved_to_cep": 227,
+  "osm_exact": 16
+}
