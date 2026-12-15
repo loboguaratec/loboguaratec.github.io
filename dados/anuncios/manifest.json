@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "banner": false,
- "video": false,
- "updated_at": "2026-12-13T16:38:37-03:00"
+ "banner": true,
+ "video": true,
+ "updated_at": "2026-12-15T19:57:58-03:00"
 }
