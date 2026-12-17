@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Convite · Rotina Aí</title>
+<link rel="icon" href="../logo.jpg">
+<style>
+  :root { --bg:#f7faf9; --text:#1d2b29; --muted:#5b6b68; --accent:#0f7a6c; --card:#fff; --line:#dfe8e6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111917; --text:#e6efed; --muted:#9fb1ad; --card:#18221f; --line:#2a3734; --accent:#3fb8a6; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text);
+         min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  main { max-width:420px; width:100%; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px 24px; text-align:center; }
+  img { width:84px; height:84px; border-radius:20px; }
+  h1 { font-size:1.35rem; margin:16px 0 8px; }
+  p { color:var(--muted); line-height:1.5; margin:8px 0; }
+  ol { text-align:left; color:var(--muted); line-height:1.6; padding-left:1.3em; }
+  a.btn { display:block; margin-top:18px; padding:14px; border-radius:14px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; }
+  a.sec { display:block; margin-top:10px; color:var(--accent); font-weight:600; text-decoration:none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../logo.jpg" alt="Rotina Aí">
+  <h1 data-pt="Te convidaram para compartilhar no Rotina Aí 🛒🧹" data-en="You were invited to share in Rotina Aí 🛒🧹" data-es="Te invitaron a compartir en Rotina Aí 🛒🧹">Te convidaram para compartilhar no Rotina Aí 🛒🧹</h1>
+  <p data-pt="A lista de compras ou as tarefas e o cardápio da casa abrem no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir”." data-en="The shopping list or the household chores and menu open in the free Rotina Aí app. If you already have it, tap “Open”." data-es="La lista de compras o las tareas y el menú de la casa se abren en la app gratuita Rotina Aí. Si ya la tienes, toca “Abrir”.">A lista abre no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir a lista”.</p>
+  <ol>
+    <li data-pt="Instale o Rotina Aí pela Play Store." data-en="Install Rotina Aí from the Play Store." data-es="Instala Rotina Aí desde la Play Store.">Instale o Rotina Aí pela Play Store.</li>
+    <li data-pt="Volte aqui e toque de novo no link do convite." data-en="Come back and tap the invite link again." data-es="Vuelve y toca de nuevo el enlace de la invitación.">Volte aqui e toque de novo no link do convite.</li>
+  </ol>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=br.com.appsaude.app_saude" data-pt="Instalar o Rotina Aí" data-en="Install Rotina Aí" data-es="Instalar Rotina Aí">Instalar o Rotina Aí</a>
+  <a class="sec" id="abrir" href="#" data-pt="Abrir" data-en="Open" data-es="Abrir">Abrir</a>
+</main>
+<script>
+  // idioma do aparelho (pt padrão)
+  var l = (navigator.language || 'pt').slice(0, 2);
+  if (l === 'en' || l === 'es') document.querySelectorAll('[data-' + l + ']').forEach(function (e) { e.textContent = e.getAttribute('data-' + l); });
+  // "Abrir a lista": abre direto no app (intent do Android) com o mesmo id do convite; o id fica depois do #
+  // e nunca é enviado a este site.
+  var f = new URLSearchParams(location.hash.slice(1)).get('f') || '';
+  if (/^[A-Za-z0-9_-]{10,}$/.test(f)) {
+    document.getElementById('abrir').href = 'intent://loboguaratec.github.io/lista/?f=' + f +
+      '#Intent;scheme=https;package=br.com.appsaude.app_saude;' +
+      'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=br.com.appsaude.app_saude') + ';end';
+  } else {
+    document.getElementById('abrir').style.display = 'none';
+  }
+</script>
+</body>
+</html>

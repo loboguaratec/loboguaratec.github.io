@@ -47,7 +47,7 @@
 <a class="lang" href="#english">English version ↓</a>
 
 <h1>Política de Privacidade</h1>
-<p class="muted">Vigente desde 22/11/2026 · Versão 9 · Revisada em 13/12/2026 (anúncios ligados em alguns períodos, com chave conferida no site do app; venda da assinatura suspensa)</p>
+<p class="muted">Vigente desde 22/11/2026 · Versão 10 · Revisada em 17/12/2026 (compartilhar lista, tarefas e cardápio pelo Google Drive, opcional, com validade; tarefas e cardápio também entre celulares pareados)</p>
 
 <div class="box">
   <strong>Resumo:</strong> os seus dados de saúde e do ciclo menstrual ficam <strong>no seu celular</strong>.
@@ -99,6 +99,11 @@ Os desenvolvedores não têm acesso a eles.</p>
       <td>Google Play ou App Store</td></tr>
   <tr><td>Backup na nuvem (opcional)</td><td>Arquivo de backup <strong>criptografado</strong> (AES-256)</td>
       <td>Sua conta do Google Drive ou do iCloud</td></tr>
+  <tr><td>Compartilhar pelo Google Drive (opcional, só o que você escolher)</td><td>Só dados que não são sensíveis: na lista, o nome dela, os itens,
+      as quantidades, os preços e o que já foi comprado; na casa, as tarefas, os dias, quem fez, os pratos com os ingredientes e o cardápio.
+      As pessoas aparecem <strong>só por um apelido</strong> que você escolhe. Nome completo, e-mail, telefone, conta Google, documentos e
+      dados de saúde <strong>nunca vão</strong>. Ver o item 5.2.</td>
+      <td>Um arquivo no Google Drive de quem compartilha, sob o controle dessa pessoa (<strong>os desenvolvedores não recebem nem têm acesso</strong>)</td></tr>
   <tr><td>Atualizar as traduções do app e as listas públicas (hospitais e pronto-atendimentos do CNES, calendário de vacinas, Farmácia Popular), no máximo uma vez por semana</td><td>Nada sobre você: é só o download de arquivos públicos. Como em qualquer acesso à internet, o servidor vê o IP. O app confere a <strong>assinatura digital</strong> de cada arquivo antes de usar, para não aceitar dados falsos.</td>
       <td>Site do app (GitHub Pages)</td></tr>
   <tr><td>Links externos</td><td>Só o endereço que você escolher abrir. <strong>Nunca os seus dados de saúde.</strong></td>
@@ -148,7 +153,7 @@ sensor, o labirinto funciona com o dedo. As telas dos passatempos não mostram a
 
 <h2>5.1 Compartilhar com outro celular (opcional)</h2>
 <ul>
-  <li>Você pode compartilhar <strong>listas de compras</strong> e <strong>contas do mês</strong> com outro celular que você mesmo
+  <li>Você pode compartilhar <strong>listas de compras</strong>, <strong>contas do mês</strong>, <strong>tarefas da casa</strong> e o <strong>cardápio</strong> com outro celular que você mesmo
       pareou (por exemplo, o de quem mora com você). Só vai o que você marcar como compartilhado; as rendas só vão se você escolher.</li>
   <li>A transferência é <strong>direta entre os dois celulares, na mesma rede Wi-Fi</strong>, criptografada de ponta a ponta
       (X25519, Ed25519 e AES-256-GCM, com chave nova a cada sessão). <strong>Não passa por servidor nosso nem de terceiros, nem pela internet.</strong></li>
@@ -158,7 +163,29 @@ sensor, o labirinto funciona com o dedo. As telas dos passatempos não mostram a
       aparelho e não é guardada nem enviada.</li>
 </ul>
 
-<h2>5.2 Conversa sem internet (opcional)</h2>
+<h2>5.2 Compartilhar pelo Google Drive (opcional)</h2>
+<ul>
+  <li>Para quem está longe, você pode compartilhar uma <strong>lista de compras</strong>, ou as <strong>tarefas e o cardápio da casa</strong>,
+      por um arquivo no Google Drive. É <strong>opcional</strong>: sem usar, nada vai para o Google Drive.</li>
+  <li><strong>O Rotina Aí não armazena nada.</strong> O arquivo fica no Google Drive da conta Google que você escolher, <strong>sob o seu
+      controle</strong>. Quem compartilha é o dono do arquivo e o responsável por ele. <strong>Os desenvolvedores não recebem, não leem e não
+      têm acesso</strong> ao arquivo.</li>
+  <li>No arquivo ficam <strong>só dados que não são sensíveis</strong> (itens, tarefas, pratos e cardápio). <strong>Todos os dados que
+      identificam as pessoas ficam só no celular</strong>: no rodízio e no cardápio, cada pessoa aparece só pelo apelido que você escolhe
+      (por exemplo, "A." ou "Mãe"). Nome completo, e-mail, telefone, conta Google, documentos e dados de saúde nunca vão.</li>
+  <li>Todo arquivo tem <strong>validade</strong> de 30, 60 ou 90 dias, e você pode renovar. Quando vence, o app do dono manda o arquivo
+      para a lixeira do Google Drive (na próxima vez que for aberto) e o que veio dele sai dos celulares de quem entrou.</li>
+  <li>O convite é um <strong>QR code</strong> ou um <strong>link</strong> (por exemplo, pelo WhatsApp). Quem tiver o convite pode abrir e
+      mudar o arquivo. A parte do link que identifica o arquivo fica depois do "#" e <strong>não é enviada</strong> ao site do app.</li>
+  <li>Esse arquivo <strong>não usa a criptografia do app</strong>: vai por HTTPS e fica guardado pelo Google, conforme a
+      <a href="https://policies.google.com/privacy">política de privacidade do Google</a>.</li>
+  <li>O app só acessa os arquivos do Google Drive que ele mesmo criou ou que você abriu nele (permissão <em>drive.file</em>). O resto do
+      seu Google Drive continua fechado para o app. A conta Google usada fica só no celular.</li>
+  <li>Para parar, toque em "Parar de compartilhar": o arquivo vai para a lixeira do seu Google Drive. Você também pode apagá-lo pelo
+      próprio Google Drive a qualquer momento.</li>
+</ul>
+
+<h2>5.3 Conversa sem internet (opcional)</h2>
 <ul>
   <li>Permite falar ao vivo (como num walkie-talkie) e trocar textos e áudios curtos entre celulares na <strong>mesma rede Wi-Fi</strong>, no roteador (hotspot) de um deles ou por
       <strong>Wi-Fi Direct</strong> (só Android: o celular de quem criou o canal cria uma rede direta), sem internet.
@@ -211,7 +238,7 @@ Ao cadastrar familiares, inclusive crianças, você declara ter autorização de
 
 <h1 lang="en">Privacy Policy (English)</h1>
 <div lang="en">
-<p class="muted">Effective 22 Nov 2026 · Version 9 · Revised 13 Dec 2026 (ads switched on only at times, with a switch checked on the app's website; subscription sales suspended). If this summary and the Portuguese text differ, the Portuguese text prevails.</p>
+<p class="muted">Effective 22 Nov 2026 · Version 10 · Revised 17 Dec 2026 (optional sharing of a list, chores and menu through Google Drive, with an expiry date; chores and menu also between paired phones). If this summary and the Portuguese text differ, the Portuguese text prevails.</p>
 
 <div class="box">
   <strong>In short:</strong> your health and menstrual-cycle data stay <strong>on your phone</strong>.
@@ -241,7 +268,14 @@ Terms of Use, only to provide the app's features. The developers have no access 
       whose <strong>digital signature</strong> the app checks. Nothing about you is sent.</li>
   <li><strong>"App Supporter" subscription</strong> (only for existing subscribers: sales are suspended): the store confirms the purchase (Google Play or the App Store).</li>
   <li><strong>Optional cloud backup:</strong> one AES-256-GCM encrypted file in a hidden area of your own Google Drive or iCloud.</li>
-  <li><strong>Optional sharing with another phone:</strong> shopping lists and expenses you choose can be synced with a phone you paired yourself,
+  <li><strong>Optional sharing through Google Drive:</strong> a shopping list, or the household chores and menu, can be shared through a file in the
+      Google Drive of the person who shares, under that person's control. <strong>Rotina Aí stores nothing and the developers have no access to the file.</strong>
+      Only non-sensitive data goes there (items, chores, dishes and the menu); people appear only by a nickname you choose, and full names, email,
+      phone, Google account, documents and health data never go. Every file expires after 30, 60 or 90 days (it can be renewed): then the owner's app
+      moves it to the Google Drive trash and what came from it leaves the phones of those who joined. The invite is a QR code or a link; anyone with it
+      can open and edit the file. The file does not use the app's encryption: it travels over HTTPS and is stored by Google under
+      <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The app can only access files it created or that you opened in it (<em>drive.file</em>).</li>
+  <li><strong>Optional sharing with another phone:</strong> shopping lists, expenses, household chores and the menu you choose can be synced with a phone you paired yourself,
       directly between the two phones on the same Wi-Fi, end-to-end encrypted (X25519, Ed25519, AES-256-GCM). Nothing goes through our servers,
       third-party servers or the internet, and it only happens with both people's permission at that moment. The camera is only used to scan the pairing QR code;
       the image is processed on the device and is neither stored nor sent.</li>

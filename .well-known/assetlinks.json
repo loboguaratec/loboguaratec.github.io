@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.appsaude.app_saude",
+      "sha256_cert_fingerprints": [
+        "C6:CF:2E:63:11:BB:E3:8D:F2:0D:1B:EF:F7:DF:9F:D2:E3:E6:E8:65:EC:E5:95:F6:63:52:44:FC:D0:3A:11:F3",
+        "D3:6B:1A:EE:84:B6:8A:3F:B4:69:C1:93:73:EF:14:24:B8:42:F0:83:F3:88:2B:F2:2D:18:45:4A:2A:DF:28:65"
+      ]
+    }
+  }
+]
