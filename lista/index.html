@@ -39,9 +39,11 @@
   if (l === 'en' || l === 'es') document.querySelectorAll('[data-' + l + ']').forEach(function (e) { e.textContent = e.getAttribute('data-' + l); });
   // "Abrir a lista": abre direto no app (intent do Android) com o mesmo id do convite; o id fica depois do #
   // e nunca é enviado a este site.
-  var f = new URLSearchParams(location.hash.slice(1)).get('f') || '';
+  var p = new URLSearchParams(location.hash.slice(1));
+  var f = p.get('f') || '';
+  var n = p.get('n') || '';
   if (/^[A-Za-z0-9_-]{10,}$/.test(f)) {
-    document.getElementById('abrir').href = 'intent://loboguaratec.github.io/lista/?f=' + f +
+    document.getElementById('abrir').href = 'intent://loboguaratec.github.io/lista/?f=' + f + (n ? '&n=' + encodeURIComponent(n) : '') +
       '#Intent;scheme=https;package=br.com.appsaude.app_saude;' +
       'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=br.com.appsaude.app_saude') + ';end';
   } else {
