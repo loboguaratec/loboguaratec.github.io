@@ -25,13 +25,14 @@
 <main>
   <img src="../logo.jpg" alt="Rotina Aí">
   <h1 data-pt="Te convidaram para compartilhar no Rotina Aí 🛒🧹" data-en="You were invited to share in Rotina Aí 🛒🧹" data-es="Te invitaron a compartir en Rotina Aí 🛒🧹">Te convidaram para compartilhar no Rotina Aí 🛒🧹</h1>
-  <p data-pt="A lista de compras ou as tarefas e o cardápio da casa abrem no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir”." data-en="The shopping list or the household chores and menu open in the free Rotina Aí app. If you already have it, tap “Open”." data-es="La lista de compras o las tareas y el menú de la casa se abren en la app gratuita Rotina Aí. Si ya la tienes, toca “Abrir”.">A lista abre no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir a lista”.</p>
+  <p data-pt="A lista de compras, as tarefas e o cardápio da casa ou as contas do mês abrem no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir”." data-en="The shopping list, the household chores and menu or the monthly budget open in the free Rotina Aí app. If you already have it, tap “Open”." data-es="La lista de compras, las tareas y el menú de la casa o las cuentas del mes se abren en la app gratuita Rotina Aí. Si ya la tienes, toca “Abrir”.">A lista de compras, as tarefas e o cardápio da casa ou as contas do mês abrem no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir”.</p>
   <ol>
     <li data-pt="Instale o Rotina Aí pela Play Store." data-en="Install Rotina Aí from the Play Store." data-es="Instala Rotina Aí desde la Play Store.">Instale o Rotina Aí pela Play Store.</li>
     <li data-pt="Volte aqui e toque de novo no link do convite." data-en="Come back and tap the invite link again." data-es="Vuelve y toca de nuevo el enlace de la invitación.">Volte aqui e toque de novo no link do convite.</li>
   </ol>
   <a class="btn" href="https://play.google.com/store/apps/details?id=br.com.appsaude.app_saude" data-pt="Instalar o Rotina Aí" data-en="Install Rotina Aí" data-es="Instalar Rotina Aí">Instalar o Rotina Aí</a>
   <a class="sec" id="abrir" href="#" data-pt="Abrir" data-en="Open" data-es="Abrir">Abrir</a>
+  <p style="margin-top:20px;font-size:.9rem" data-pt="🔒 Não armazenamos nada. Este link é só um atalho para abrir o aplicativo: o conteúdo fica no Google Drive de quem convidou." data-en="🔒 We store nothing. This link is only a shortcut to open the app: the content stays in the Google Drive of the person who invited you." data-es="🔒 No almacenamos nada. Este enlace es solo un atajo para abrir la aplicación: el contenido queda en el Google Drive de quien invitó.">🔒 Não armazenamos nada. Este link é só um atalho para abrir o aplicativo: o conteúdo fica no Google Drive de quem convidou.</p>
 </main>
 <script>
   // idioma do aparelho (pt padrão)
@@ -42,8 +43,9 @@
   var p = new URLSearchParams(location.hash.slice(1));
   var f = p.get('f') || '';
   var n = p.get('n') || '';
+  var t = ['lista', 'casa', 'contas'].indexOf(p.get('t')) >= 0 ? p.get('t') : '';
   if (/^[A-Za-z0-9_-]{10,}$/.test(f)) {
-    document.getElementById('abrir').href = 'intent://loboguaratec.github.io/lista/?f=' + f + (n ? '&n=' + encodeURIComponent(n) : '') +
+    document.getElementById('abrir').href = 'intent://loboguaratec.github.io/lista/?f=' + f + (t ? '&t=' + t : '') + (n ? '&n=' + encodeURIComponent(n) : '') +
       '#Intent;scheme=https;package=br.com.appsaude.app_saude;' +
       'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=br.com.appsaude.app_saude') + ';end';
   } else {
