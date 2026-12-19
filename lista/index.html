@@ -43,9 +43,10 @@
   var p = new URLSearchParams(location.hash.slice(1));
   var f = p.get('f') || '';
   var n = p.get('n') || '';
-  var t = ['lista', 'casa', 'contas'].indexOf(p.get('t')) >= 0 ? p.get('t') : '';
+  var t = ['lista', 'casa', 'tarefas', 'cardapio', 'contas'].indexOf(p.get('t')) >= 0 ? p.get('t') : '';
+  var s = p.get('s') || ''; // senha, só quando veio do QR code; também fica depois do # e só é repassada ao app
   if (/^[A-Za-z0-9_-]{10,}$/.test(f)) {
-    document.getElementById('abrir').href = 'intent://loboguaratec.github.io/lista/?f=' + f + (t ? '&t=' + t : '') + (n ? '&n=' + encodeURIComponent(n) : '') +
+    document.getElementById('abrir').href = 'intent://loboguaratec.github.io/lista/?f=' + f + (t ? '&t=' + t : '') + (n ? '&n=' + encodeURIComponent(n) : '') + (s ? '&s=' + encodeURIComponent(s) : '') +
       '#Intent;scheme=https;package=br.com.appsaude.app_saude;' +
       'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=br.com.appsaude.app_saude') + ';end';
   } else {
