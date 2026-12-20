@@ -25,7 +25,7 @@
 <main>
   <img src="../logo.jpg" alt="Rotina Aí">
   <h1 data-pt="Te convidaram para compartilhar no Rotina Aí 🛒🧹" data-en="You were invited to share in Rotina Aí 🛒🧹" data-es="Te invitaron a compartir en Rotina Aí 🛒🧹">Te convidaram para compartilhar no Rotina Aí 🛒🧹</h1>
-  <p data-pt="A lista de compras, as tarefas e o cardápio da casa ou as contas do mês abrem no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir”." data-en="The shopping list, the household chores and menu or the monthly budget open in the free Rotina Aí app. If you already have it, tap “Open”." data-es="La lista de compras, las tareas y el menú de la casa o las cuentas del mes se abren en la app gratuita Rotina Aí. Si ya la tienes, toca “Abrir”.">A lista de compras, as tarefas e o cardápio da casa ou as contas do mês abrem no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir”.</p>
+  <p data-pt="A lista de compras, as tarefas e o cardápio da casa, as contas do mês ou os aniversários abrem no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir”." data-en="The shopping list, the household chores and menu, the monthly budget or birthdays open in the free Rotina Aí app. If you already have it, tap “Open”." data-es="La lista de compras, las tareas y el menú de la casa, las cuentas del mes o los cumpleaños se abren en la app gratuita Rotina Aí. Si ya la tienes, toca “Abrir”.">A lista de compras, as tarefas e o cardápio da casa, as contas do mês ou os aniversários abrem no app Rotina Aí (grátis). Se você já tem o app, toque em “Abrir”.</p>
   <ol>
     <li data-pt="Instale o Rotina Aí pela Play Store." data-en="Install Rotina Aí from the Play Store." data-es="Instala Rotina Aí desde la Play Store.">Instale o Rotina Aí pela Play Store.</li>
     <li data-pt="Volte aqui e toque de novo no link do convite." data-en="Come back and tap the invite link again." data-es="Vuelve y toca de nuevo el enlace de la invitación.">Volte aqui e toque de novo no link do convite.</li>
@@ -43,7 +43,7 @@
   var p = new URLSearchParams(location.hash.slice(1));
   var f = p.get('f') || '';
   var n = p.get('n') || '';
-  var t = ['lista', 'casa', 'tarefas', 'cardapio', 'contas'].indexOf(p.get('t')) >= 0 ? p.get('t') : '';
+  var t = ['lista', 'casa', 'tarefas', 'cardapio', 'contas', 'aniversarios'].indexOf(p.get('t')) >= 0 ? p.get('t') : '';
   var s = p.get('s') || ''; // senha, só quando veio do QR code; também fica depois do # e só é repassada ao app
   if (/^[A-Za-z0-9_-]{10,}$/.test(f)) {
     document.getElementById('abrir').href = 'intent://loboguaratec.github.io/lista/?f=' + f + (t ? '&t=' + t : '') + (n ? '&n=' + encodeURIComponent(n) : '') + (s ? '&s=' + encodeURIComponent(s) : '') +
